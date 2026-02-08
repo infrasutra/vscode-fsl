@@ -1,0 +1,150 @@
+{
+  "Type Definition": {
+    "prefix": "type",
+    "body": [
+      "type ${1:Name} {",
+      "\t${2:field}: ${3:String}${4:!}",
+      "}"
+    ],
+    "description": "Define a new content type"
+  },
+  "Type with Decorators": {
+    "prefix": "typed",
+    "body": [
+      "@icon(\"${1:file-text}\")",
+      "@description(\"${2:Description}\")",
+      "type ${3:Name} {",
+      "\t${4:field}: ${5:String}${6:!}",
+      "}"
+    ],
+    "description": "Define a new content type with decorators"
+  },
+  "Enum Definition": {
+    "prefix": "enum",
+    "body": [
+      "enum ${1:Name} {",
+      "\t${2:value1}",
+      "\t${3:value2}",
+      "}"
+    ],
+    "description": "Define a new enumeration"
+  },
+  "String Field": {
+    "prefix": "fstring",
+    "body": "${1:field}: String${2:!}${3: @maxLength(${4:200})}",
+    "description": "String field definition"
+  },
+  "Text Field": {
+    "prefix": "ftext",
+    "body": "${1:field}: Text${2:!}",
+    "description": "Multi-line text field definition"
+  },
+  "Int Field": {
+    "prefix": "fint",
+    "body": "${1:field}: Int${2:!}${3: @min(${4:0})}${5: @max(${6:100})}",
+    "description": "Integer field definition"
+  },
+  "Float Field": {
+    "prefix": "ffloat",
+    "body": "${1:field}: Float${2:!}${3: @precision(${4:2})}",
+    "description": "Float field definition"
+  },
+  "Boolean Field": {
+    "prefix": "fbool",
+    "body": "${1:field}: Boolean${2:!}${3: @default(${4:false})}",
+    "description": "Boolean field definition"
+  },
+  "DateTime Field": {
+    "prefix": "fdatetime",
+    "body": "${1:field}: DateTime${2:!}",
+    "description": "DateTime field definition"
+  },
+  "Date Field": {
+    "prefix": "fdate",
+    "body": "${1:field}: Date${2:!}",
+    "description": "Date field definition"
+  },
+  "RichText Field": {
+    "prefix": "frichtext",
+    "body": "${1:content}: RichText${2:!}${3: @blocks([\"paragraph\", \"heading\", \"list\"])}",
+    "description": "RichText field definition"
+  },
+  "Image Field": {
+    "prefix": "fimage",
+    "body": "${1:image}: Image${2:!}${3: @formats([\"jpg\", \"png\", \"webp\"])}",
+    "description": "Image field definition"
+  },
+  "File Field": {
+    "prefix": "ffile",
+    "body": "${1:file}: File${2:!}${3: @maxSize(${4:5242880})}",
+    "description": "File field definition"
+  },
+  "Slug Field": {
+    "prefix": "fslug",
+    "body": "${1:slug}: Slug! @unique",
+    "description": "Slug field definition"
+  },
+  "Array Field": {
+    "prefix": "farray",
+    "body": "${1:items}: [${2:String}]${3:!}${4: @minItems(${5:1})}${6: @maxItems(${7:10})}",
+    "description": "Array field definition"
+  },
+  "Relation Field": {
+    "prefix": "frelation",
+    "body": "${1:author}: ${2:Author}${3:!} @relation",
+    "description": "Relation field definition"
+  },
+  "Inline Enum Field": {
+    "prefix": "finlineenum",
+    "body": "${1:status}: \"${2:draft}\" | \"${3:published}\" | \"${4:archived}\"${5: @default(\"${6:draft}\")}",
+    "description": "Inline enum field definition"
+  },
+  "Blog Post Type": {
+    "prefix": "typeblog",
+    "body": [
+      "@icon(\"file-text\")",
+      "@description(\"Blog posts\")",
+      "type Post {",
+      "\ttitle: String! @maxLength(200)",
+      "\tslug: Slug! @unique",
+      "\texcerpt: Text @maxLength(500)",
+      "\tcontent: RichText!",
+      "\tcoverImage: Image",
+      "\tpublishedAt: DateTime",
+      "\tstatus: \"draft\" | \"published\" @default(\"draft\")",
+      "\tauthor: Author @relation",
+      "\ttags: [String] @maxItems(10)",
+      "}"
+    ],
+    "description": "Complete blog post type template"
+  },
+  "Author Type": {
+    "prefix": "typeauthor",
+    "body": [
+      "@icon(\"user\")",
+      "@description(\"Content authors\")",
+      "type Author {",
+      "\tname: String!",
+      "\temail: String! @unique",
+      "\tbio: Text",
+      "\tavatar: Image",
+      "}"
+    ],
+    "description": "Complete author type template"
+  },
+  "Settings Singleton": {
+    "prefix": "typesettings",
+    "body": [
+      "@icon(\"settings\")",
+      "@singleton",
+      "@description(\"Site settings\")",
+      "type Settings {",
+      "\tsiteName: String!",
+      "\ttagline: Text",
+      "\tlogo: Image",
+      "\tsocialLinks: JSON",
+      "}"
+    ],
+    "description": "Singleton settings type template"
+  }
+}

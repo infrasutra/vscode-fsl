@@ -1,0 +1,97 @@
+{
+  "name": "vscode-fsl",
+  "displayName": "Flux Schema Language",
+  "description": "Language support for Flux Schema Language (FSL) - Schema-first headless CMS",
+  "version": "0.1.0",
+  "publisher": "fluxcms",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/infrasutra/vscode-fsl"
+  },
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Linters",
+    "Snippets"
+  ],
+  "keywords": [
+    "fsl",
+    "flux",
+    "cms",
+    "schema",
+    "headless"
+  ],
+  "activationEvents": [
+    "onLanguage:fsl"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "fsl",
+        "aliases": [
+          "Flux Schema Language",
+          "FSL"
+        ],
+        "extensions": [
+          ".fsl"
+        ],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./icons/fsl-light.svg",
+          "dark": "./icons/fsl-dark.svg"
+        }
+      }
+    ],
+    "grammars": [
+      {
+        "language": "fsl",
+        "scopeName": "source.fsl",
+        "path": "./syntaxes/fsl.tmLanguage.json"
+      }
+    ],
+    "configuration": {
+      "title": "Flux Schema Language",
+      "properties": {
+        "fsl.serverPath": {
+          "type": "string",
+          "default": "fsl",
+          "description": "Path to the fluxcms CLI executable"
+        },
+        "fsl.trace.server": {
+          "type": "string",
+          "enum": [
+            "off",
+            "messages",
+            "verbose"
+          ],
+          "default": "off",
+          "description": "Traces the communication between VS Code and the FSL language server"
+        }
+      }
+    },
+    "snippets": [
+      {
+        "language": "fsl",
+        "path": "./snippets/fsl.json"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.75.0",
+    "typescript": "^5.0.0",
+    "@vscode/vsce": "^2.22.0"
+  }
+}
