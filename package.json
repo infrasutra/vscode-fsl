@@ -4,6 +4,11 @@
   "description": "Language support for Flux Schema Language (FSL) - Schema-first headless CMS",
   "version": "0.1.0",
   "publisher": "fluxcms",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/infrasutra/vscode-fsl#readme",
+  "bugs": {
+    "url": "https://github.com/infrasutra/vscode-fsl/issues"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/infrasutra/vscode-fsl"
@@ -58,7 +63,7 @@
         "fsl.serverPath": {
           "type": "string",
           "default": "fsl",
-          "description": "Path to the fluxcms CLI executable"
+          "description": "Path to the fsl CLI executable"
         },
         "fsl.trace.server": {
           "type": "string",
