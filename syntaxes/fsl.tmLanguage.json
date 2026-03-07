@@ -18,11 +18,27 @@
         {
           "name": "comment.line.double-slash.fsl",
           "match": "//.*$"
+        },
+        {
+          "name": "comment.block.fsl",
+          "begin": "/\\*",
+          "end": "\\*/",
+          "patterns": [
+            {
+              "name": "comment.block.fsl",
+              "begin": "/\\*",
+              "end": "\\*/"
+            }
+          ]
         }
       ]
     },
     "decorators": {
       "patterns": [
+        {
+          "name": "support.function.decorator.builtin.fsl",
+          "match": "@(unique|maxLength|minLength|min|max|default|relation|singleton|description|icon|pattern|precision|formats|maxSize|minItems|maxItems|index|searchable|slices|hidden|collection|label|help|placeholder)\\b"
+        },
         {
           "name": "entity.name.function.decorator.fsl",
           "match": "@\\w+"
@@ -83,12 +99,24 @@
           "match": "!"
         },
         {
+          "name": "keyword.operator.optional.fsl",
+          "match": "\\?"
+        },
+        {
           "name": "keyword.operator.union.fsl",
           "match": "\\|"
         },
         {
+          "name": "keyword.operator.assignment.fsl",
+          "match": "="
+        },
+        {
           "name": "punctuation.separator.fsl",
           "match": ":"
+        },
+        {
+          "name": "punctuation.bracket.square.fsl",
+          "match": "[\\[\\]]"
         }
       ]
     },
@@ -97,10 +125,6 @@
         {
           "name": "variable.other.field.fsl",
           "match": "^\\s*\\w+(?=\\s*:)"
-        },
-        {
-          "name": "constant.other.enum-value.fsl",
-          "match": "(?<=\")\\w+(?=\")"
         }
       ]
     }
