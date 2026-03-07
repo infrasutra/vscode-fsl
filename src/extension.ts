@@ -95,6 +95,7 @@ async function restartClient(clientOptions: LanguageClientOptions): Promise<bool
 
 export async function activate(context: vscode.ExtensionContext) {
   statusBarItem = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Right, 100);
+  statusBarItem.command = 'fsl.restartServer';
   statusBarItem.show();
   context.subscriptions.push(statusBarItem);
 
@@ -121,6 +122,13 @@ export async function activate(context: vscode.ExtensionContext) {
       const workspaceFolder = vscode.workspace.workspaceFolders?.[0];
       if (!workspaceFolder) {
         vscode.window.showWarningMessage('No workspace folder open');
+        return;
+      }
+
+      if (!client) {
+        vscode.window.showErrorMessage(
+          'FSL Language Server is not running. Please install the fsl binary or configure "fsl.serverPath".'
+        );
         return;
       }
 

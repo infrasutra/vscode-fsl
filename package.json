@@ -77,6 +77,17 @@
         }
       }
     },
+    "taskDefinitions": [
+      {
+        "type": "fsl",
+        "properties": {
+          "task": {
+            "type": "string"
+          }
+        },
+        "required": ["task"]
+      }
+    ],
     "commands": [
       {
         "command": "fsl.restartServer",
