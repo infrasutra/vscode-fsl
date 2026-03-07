@@ -22,14 +22,7 @@
         {
           "name": "comment.block.fsl",
           "begin": "/\\*",
-          "end": "\\*/",
-          "patterns": [
-            {
-              "name": "comment.block.fsl",
-              "begin": "/\\*",
-              "end": "\\*/"
-            }
-          ]
+          "end": "\\*/"
         }
       ]
     },
