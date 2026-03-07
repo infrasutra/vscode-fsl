@@ -66,7 +66,7 @@
   },
   "RichText Field": {
     "prefix": "frichtext",
-    "body": "${1:content}: RichText${2:!}${3: @blocks([\"paragraph\", \"heading\", \"list\"])}",
+    "body": "${1:content}: RichText${2:!}",
     "description": "RichText field definition"
   },
   "Image Field": {
@@ -98,6 +98,11 @@
     "prefix": "finlineenum",
     "body": "${1:status}: \"${2:draft}\" | \"${3:published}\" | \"${4:archived}\"${5: @default(\"${6:draft}\")}",
     "description": "Inline enum field definition"
+  },
+  "JSON Field": {
+    "prefix": "fjson",
+    "body": "${1:data}: JSON${2:!}",
+    "description": "JSON field definition"
   },
   "Blog Post Type": {
     "prefix": "typeblog",

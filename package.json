@@ -14,7 +14,7 @@
     "url": "https://github.com/infrasutra/vscode-fsl"
   },
   "engines": {
-    "vscode": "^1.75.0"
+    "vscode": "^1.82.0"
   },
   "categories": [
     "Programming Languages",
@@ -77,6 +77,16 @@
         }
       }
     },
+    "commands": [
+      {
+        "command": "fsl.restartServer",
+        "title": "FSL: Restart Language Server"
+      },
+      {
+        "command": "fsl.validateWorkspace",
+        "title": "FSL: Validate Workspace"
+      }
+    ],
     "snippets": [
       {
         "language": "fsl",
@@ -98,7 +108,7 @@
   "devDependencies": {
     "@types/mocha": "^10.0.10",
     "@types/node": "^20.0.0",
-    "@types/vscode": "^1.75.0",
+    "@types/vscode": "^1.82.0",
     "@vscode/test-electron": "^2.5.2",
     "mocha": "^11.7.4",
     "typescript": "^5.0.0",
